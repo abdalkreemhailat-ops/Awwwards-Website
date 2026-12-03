@@ -1,87 +1,69 @@
-<div align="center">
+# AdWise AI — Smart Ads Analyst
 
-### An Awwwards-Style Website
+A bilingual (English / Arabic) analytics workspace for small business owners and
+beginner marketers who want a clear read on their Facebook, Instagram and Google
+Ads performance — without a marketing degree.
 
-**Live Demo:** [awwwardswebsite.netlify.app](https://awwwardswebsite.netlify.app/)
+## What it does
 
-<img width="1900" height="966" alt="Screenshot 2026-08-30 001441" src="https://github.com/user-attachments/assets/28d50f3f-4640-4930-a44d-6ddcaac6621d" />
-<img width="1891" height="965" alt="image" src="https://github.com/user-attachments/assets/895a2ba0-b127-43b7-bb47-eac0a218b55e" />
-<img width="1896" height="957" alt="image" src="https://github.com/user-attachments/assets/9de906e3-b5e7-4a50-897e-4992c7065ead" />
-<img width="1897" height="952" alt="image" src="https://github.com/user-attachments/assets/f6107d57-a36e-49c8-9c93-7466d5f60998" />
+- **Dashboard** with portfolio KPIs (spend, revenue, blended ROAS, gross profit),
+  a spend-vs-revenue chart, platform split and campaign table.
+- **Campaign analysis form** for manual entry of spend, impressions, clicks,
+  conversions, revenue and product cost, with validation and a live metric preview.
+- **Automatic metrics**: CTR, CPC, CPA, ROAS, conversion rate, gross profit,
+  profit margin and average order value. Every division is guarded, so missing or
+  zero inputs show "Not enough data" instead of `Infinity`/`NaN`.
+- **Campaign report** with metric cards, a conversion funnel, a money-flow chart
+  and a plain-language analysis.
+- **AI analysis** split into *measured results* (calculated facts) and *AI
+  hypotheses* (suggestions to test), plus practical next steps.
+- **Sample campaigns** on first run so the dashboard is useful immediately.
+- **Full RTL**: Arabic switches the document direction, typography and layout;
+  English stays LTR. Language and currency are saved locally.
 
+## Important limits (by design, for v1)
 
-<div>
-  <img src="https://img.shields.io/badge/-React_JS-black?style=for-the-badge&logoColor=white&logo=react&color=61DAFB" alt="react.js" />
-  <img src="https://img.shields.io/badge/-GSAP-black?style=for-the-badge&logoColor=white&logo=greensock&color=88CE02" alt="greensock" />
-  <img src="https://img.shields.io/badge/-Tailwind_CSS-black?style=for-the-badge&logoColor=white&logo=tailwindcss&color=06B6D4" alt="tailwindcss" />
-</div>
+- Data is entered manually or loaded from the built-in sample set. The app does
+  **not** connect to Facebook, Instagram or Google Ads accounts.
+- The analysis is a transparent rule engine over your numbers. It does not call
+  an external AI service, and hypotheses are never presented as facts.
+- No subscriptions, payments or user accounts. Campaigns are stored in the
+  browser's `localStorage` on this device only.
 
-</div>
+## Tech stack
 
-## 📋 Table of Contents
+React 18 · Vite 5 · Tailwind CSS 3 · React Router 6 · react-icons
 
-1. 🤖 [Introduction](#introduction)
-2. ⚙️ [Tech Stack](#tech-stack)
-3. 🔋 [Features](#features)
-4. 🤸 [Quick Start](#quick-start)
-5. 🔗 [Credits](#credits)
-
-## <a name="introduction">🤖 Introduction</a>
-
-A visually rich, Awwwards-style website featuring scroll-triggered animations, clip-path geometric transitions, 3D hover effects, and video storytelling — built for a luxurious, modern feel with smooth, responsive UI/UX.
-
-Deployed at: **https://awwwardswebsite.netlify.app/**
-
-## <a name="tech-stack">⚙️ Tech Stack</a>
-
-- React.js
-- GSAP
-- Tailwind CSS
-- Vite
-
-## <a name="features">🔋 Features</a>
-
-- **Scroll-Based Animations** — Dynamic animations triggered by scroll position for an engaging feel.
-- **Clip-Path Shaped Animations** — Geometric transitions using CSS clip-paths.
-- **3D Hover Effects** — Interactive 3D transforms that respond to user input.
-- **Video Transitions** — Integrated video elements woven into the storytelling.
-- **Smooth UI/UX** — Polished, buttery-smooth interactions throughout.
-- **Fully Responsive** — Consistent experience across all screen sizes.
-
-## <a name="quick-start">🤸 Quick Start</a>
-
-**Prerequisites**
-
-- [Git](https://git-scm.com/)
-- [Node.js](https://nodejs.org/en)
-- npm
-
-**Clone & Install**
+## Run locally
 
 ```bash
-git clone https://github.com/XLr8ben/awwwards-website.git
-cd awwwards-website
 npm install
-```
-
-**Run Locally**
-
-```bash
-npm run dev
-```
-
-Open [http://localhost:5173](http://localhost:5173) in your browser.
-
-**Build for Production**
-
-```bash
+npm run dev      # http://localhost:5173
 npm run build
+npm run lint
 ```
 
-## <a name="credits">🔗 Credits</a>
+## Project layout
 
-Design inspiration credited to **[Zentry](https://zentry.com/)**. Built as a learning/portfolio project — not affiliated with or endorsed by Zentry.
+```
+src/
+  pages/            Dashboard, Campaigns, CampaignDetail, Analyze, Methodology
+  components/       Layout, UI primitives, charts, analysis panel
+  context/          App state: language, currency, campaigns, formatting
+  lib/              Calculations, validation, rule-based analysis, i18n, samples
+```
 
-## License
+## Formulas
 
-This project is licensed under the MIT License.
+| Metric | Formula |
+| --- | --- |
+| CTR | `(clicks ÷ impressions) × 100` |
+| CPC | `spend ÷ clicks` |
+| CPA | `spend ÷ conversions` |
+| ROAS | `revenue ÷ spend` |
+| Conversion rate | `(conversions ÷ clicks) × 100` |
+| Gross profit | `revenue − ad spend − product cost` |
+| Profit margin | `(gross profit ÷ revenue) × 100` |
+| AOV | `revenue ÷ conversions` |
+
+When a denominator is zero the metric is unavailable, not an error.

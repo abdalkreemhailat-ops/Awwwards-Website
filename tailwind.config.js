@@ -4,27 +4,32 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        zentry: ["zentry", "sans-serif"],
-        general: ["general", "sans-serif"],
-        "circular-web": ["circular-web", "sans-serif"],
-        "robert-medium": ["robert-medium", "sans-serif"],
-        "robert-regular": ["robert-regular", "sans-serif"],
+        sans: ["var(--font-ui)"],
       },
       colors: {
-        blue: {
-          50: "#DFDFF0",
-          75: "#dfdff2",
-          100: "#F0F2FA",
-          200: "#010101",
-          300: "#4FB7DD",
+        brand: {
+          50: "#EEF0FF",
+          100: "#E0E4FF",
+          200: "#C7CDFF",
+          300: "#A5AEFF",
+          400: "#818CF8",
+          500: "#6366F1",
+          600: "#4F46E5",
+          700: "#4338CA",
+          800: "#3730A3",
+          900: "#312E81",
         },
-        violet: {
-          300: "#5724ff",
+        ink: {
+          900: "#0F172A",
+          700: "#334155",
+          500: "#64748B",
+          400: "#94A3B8",
         },
-        yellow: {
-          100: "#8e983f",
-          300: "#edff66",
-        },
+        canvas: "#F6F7FB",
+      },
+      boxShadow: {
+        card: "0 1px 2px rgba(16, 24, 40, 0.04), 0 10px 28px -16px rgba(16, 24, 40, 0.18)",
+        pop: "0 18px 50px -20px rgba(16, 24, 40, 0.28)",
       },
     },
   },
